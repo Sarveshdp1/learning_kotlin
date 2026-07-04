@@ -33,6 +33,13 @@ private data class StudentDetails(val name: String, val age: Int) {
 private data class Menu(val item1:String, val item2:String)
 private data class Menu2(val item1:String, val item2:String)
 
+// functions can have in data class
+private data class FunctionInDataClass(val name:String) {
+    fun fullName(lastName:String) {
+        println("$name $lastName") // we cannot concatenate constructor property string with member string
+    }
+}
+
 fun main() {
 
     // using toString() - return a string showing all the values in the primary constructor
@@ -124,4 +131,8 @@ fun main() {
     println("Name of Staff 2: ${staff[1].name}")
     println("Address of Staff 1: ${staff[0].address}")
     println("Age of Staff 2: ${staff[1].age}")
+
+    // function in data class
+    val funInDataClass = FunctionInDataClass("Sarvesh")
+    funInDataClass.fullName("Patil")
 }
