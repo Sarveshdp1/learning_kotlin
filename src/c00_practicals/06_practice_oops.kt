@@ -1,5 +1,7 @@
 package c00_practicals
 
+import java.util.Scanner
+
 interface Details {
     // abstract property
     val name:String
@@ -45,6 +47,44 @@ data class ParentsDetails (val name:String, val age:Int, val mobNum:Long) {
     }
 }
 
+// sealed classes
+
+private interface GetStatus {
+    fun getState() : String
+}
+
+val listOfModelsInStock = mapOf("Lenovo" to "Legion", "Asus" to "TUF Gaming", "Asus" to "ROG", "HP" to "OMEN", "Apple" to "MacBook AIR")
+
+sealed class LaptopModelsInStock : GetStatus {
+    class Fetching : LaptopModelsInStock() {
+        override fun getState() : String {
+            return """
+                Fetching Companies Names...
+                Fetching Model Names ...
+            """.trimIndent()
+        }
+    }
+    class List : LaptopModelsInStock() {
+        override fun getState() : String {
+            return """
+                List of Laptops Companies
+                ${listOfModelsInStock.keys}
+                
+                List of Laptop Models
+                ${listOfModelsInStock.values}
+                """.trimIndent()
+        }
+    }
+    class Failed : LaptopModelsInStock() {
+        override fun getState() : String {
+            return """
+                Failed to get List of Laptops Available in Stock
+                Please try again!
+            """.trimIndent()
+        }
+    }
+}
+
 fun main() {
     val myPersonalDetails = FirstClass("Varun")
     myPersonalDetails.output(34)
@@ -67,4 +107,39 @@ fun main() {
 
     // hashCode()
     println(motherDetails.hashCode())
+
+    // sealed class
+    val scan = Scanner(System.`in`)
+
+    print("""
+        Enter Current State
+        1. Fetching
+        2. Done
+        3. Error
+        Enter : 
+    """.trimIndent())
+
+    val currentState = scan.nextInt()
+    println()
+
+    val objOfCurrentState = if (1 == currentState) {
+        LaptopModelsInStock.Fetching()
+    } else if (2 == currentState) {
+        LaptopModelsInStock.List()
+    } else {
+        LaptopModelsInStock.Failed()
+    }
+
+    /* println(
+        when (objOfCurrentState) {
+            is LaptopModelsInStock.Fetching -> objOfCurrentState.getState()
+            is LaptopModelsInStock.List -> objOfCurrentState.getState()
+            is LaptopModelsInStock.Failed -> objOfCurrentState.getState()
+        }
+    ) */
+
+    // or
+
+    println(objOfCurrentState.getState())
+
 }
