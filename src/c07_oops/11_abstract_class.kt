@@ -1,7 +1,5 @@
 package c07_oops
 
-import javax.xml.namespace.QName
-
 /*
 
  the abstract class cannot be instantiated (cannot create direct object) and is meant to be subclassed
@@ -33,7 +31,7 @@ abstract class Company(val department: String) { // non-abstract property
     abstract fun printWelcomeMessage(name: String, age: Int)
 }
 
-class Candidate(val candidateName:String) : Company("Android") {
+class Candidate(candidateName:String) : Company("Android") {
     override val name:String = candidateName
 
     override fun printWelcomeMessage(name: String, age: Int) {
@@ -149,6 +147,6 @@ fun main() {
     println()
 
     // multiple implementation of abstract classes
-    val factorial = NewFactorial().result(5,8); println()
-    val fibonacci = NewFibonacci().result(5,8)
+    NewFactorial().result(5,8); println()
+    NewFibonacci().result(5,8)
 }
