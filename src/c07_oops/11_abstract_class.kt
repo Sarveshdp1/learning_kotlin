@@ -17,7 +17,7 @@ package c07_oops
 
  */
 
-abstract class Company(val department: String) { // non-abstract property
+abstract class Company(val department: String) { // non-abstract property inside constructor
 
     // abstract property
     abstract val name: String
@@ -27,7 +27,7 @@ abstract class Company(val department: String) { // non-abstract property
         println(message)
     }
 
-    // abstract property
+    // abstract function
     abstract fun printWelcomeMessage(name: String, age: Int)
 }
 
@@ -58,12 +58,12 @@ abstract class NewVehicle : Fuel() {
 }
 
 class Bike : NewVehicle() {
-    override fun petrolDiesel() {println("This Vehicle uses Petrol or Diesel")}
-    override fun battery() {println("This Vehicle uses Battery")}
+    override fun petrolDiesel() {println("Bike's runs on Petrol and older Bullet Bike's runs on Diesel")}
+    override fun battery() {println("Electric Bike runs on Battery")}
 }
 class Car : NewVehicle() {
-    override fun petrolDiesel() {println("This Vehicle uses Petrol or Diesel")}
-    override fun battery() {println("This Vehicle uses Battery")}
+    override fun petrolDiesel() {println("Car runs on Petrol or Diesel")}
+    override fun battery() {println("Electric Car runs on Battery")}
 }
 
 // multiple subclasses implementing abstract classes
