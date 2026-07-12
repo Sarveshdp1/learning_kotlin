@@ -36,23 +36,60 @@ enum class CarType(val types: String) {
 
 // enum properties and methods - kotlin enums class have some inbuild properties and functions which can be used by programmer
 // Properties
-// 1. ordinal - this property stores the ordinal values of the constant, which is usually a zero based index
+// 1. ordinal/entries - this property stores the ordinal values of the constant, which is usually a zero based index
 // 2. name - this property stores the name fo constants
 
 // functions
 // 1. values() - this method returns list of all constants defined within enum class
 // 2. valueOf() - this method returns the enum constant defined in enum
+enum class Students {Rahul,Mukul,Ganesh,Puja,Rohini,Nikita,Pankaj,Harish}
 
-    enum class Students {Rahul,Mukul,Ganesh,Puja,Rohini,Nikita,Pankaj,Harish}
 
-    fun main() {
-        println(CarType.NormalCar.types)
-        println(CarType.ElectricCar.types)
+// properties and functions of enum class
+// the properties of enum class has to defined with there default value, if not provided than the constant should provide a value for the property
+// the function is defined with a companion object so the function is not depend on a specific instance, the functions can even declare without companion object
 
-        for (i in Students.values()) {
-            println("${i.ordinal} = ${i.name}")
+enum class Years (val isLeapYear: Boolean = false) {
+    Yr2000(true),
+    Yr2001,
+    Yr2002,
+    Yr2003,
+    Yr2004(true),
+    Yr2005,
+    Yr2006,
+    Yr2007,
+    Yr2008(true),
+    Yr2009,
+    Yr2010,
+    Yr2011,
+    Yr2012(true); // the final constant needs to be ended with ;
+
+    companion object {
+        fun currentYear(year: Years): Boolean {
+            return year.name.compareTo("Yr2000") == 0 || year.name.contains("Yr2004") || year.name.contains("Yr2008") || year.name.compareTo("Yr2009") == 0
         }
-
-        println(Students.values().size)
-        println(Students.valueOf("Rohini"))
     }
+}
+
+fun main() {
+    println(CarType.NormalCar.types)
+    println(CarType.ElectricCar.types)
+    println()
+
+    for (i in Students.entries) {
+        println("${i.ordinal} = ${i.name}")
+    }
+    println()
+
+    println("Total numbers of constants in enum class: ${Students.values().size}")
+    println(Students.valueOf("Rohini"))
+    println()
+
+    for (year in Years.entries) {
+        println("${year.ordinal} = ${year.name} is a Leap Year ? %s".format(if (year.isLeapYear) "Yes" else "No"))
+    }
+    println()
+
+    val year = Years.Yr2006
+    println("Is $year is a Leap Year ? ${Years.currentYear(year)}")
+}
