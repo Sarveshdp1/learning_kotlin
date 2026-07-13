@@ -202,5 +202,6 @@ fun main() {
     println()
 
     // enum class (accessing function directly using companion object)
+    println("List of Suzuki Car Models:")
     CarModelOfSuzuki.printModels()
 }
