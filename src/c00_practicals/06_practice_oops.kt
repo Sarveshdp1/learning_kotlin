@@ -85,6 +85,59 @@ sealed class LaptopModelsInStock : GetStatus {
     }
 }
 
+// abstract class
+private abstract class CollegeStudents {
+
+    // abstract properties
+    abstract val name: String
+    abstract val age: Int
+    abstract val email: String
+    abstract val degree: String
+
+    // abstract functions
+    abstract fun printDetails() : String
+}
+
+// the subclass accessor needs to be same as the superclass accessor
+private class InformationOfStudents(override val name:String, override val age:Int, override val email:String, override val degree:String) : CollegeStudents() {
+    override fun printDetails() : String {
+        return """
+            Name - $name
+            Age - $age
+            Email - $email
+            Degree - $degree
+        """.trimIndent()
+    }
+}
+
+// enum class
+enum class CarModelOfSuzuki {
+    AltoK10,
+    Baleno,
+    Cultus,
+    SPresso,
+    WagonR,
+    Dzire,
+    Swift,
+    Across,
+    Brezza,
+    EVitara,
+    Fronx,
+    GrandVitara,
+    Jimny,
+    Ertiga,
+    Solio,
+    Spacia;
+
+    companion object {
+        fun printModels() {
+            for (models in CarModelOfSuzuki.entries) {
+                println("${models.ordinal} = ${models.name}")
+            }
+        }
+    }
+}
+
 fun main() {
     val myPersonalDetails = FirstClass("Varun")
     myPersonalDetails.output(34)
@@ -141,5 +194,13 @@ fun main() {
     // or
 
     println(objOfCurrentState.getState())
+    println()
 
+    // abstract class
+    val studInfo = InformationOfStudents("Rinku Yadav", 21, "rinkuyadav123@gmail.com", "BCA")
+    println(studInfo.printDetails())
+    println()
+
+    // enum class (accessing function directly using companion object)
+    CarModelOfSuzuki.printModels()
 }
