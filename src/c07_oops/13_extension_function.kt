@@ -88,11 +88,13 @@ var Marks.Companion.y: Double
 
 fun main() {
 
+    // extension function for user-defined class
     val circle = Circle(2.5)
     println("Area of Circle : ${circle.area()}")
     println("Perimeter of Circle : ${circle.perimeter()}")
     println()
 
+    // extension function for library class
     println(5.sumOf2Nums(3))
     println()
 
@@ -100,23 +102,24 @@ fun main() {
     println((-5).checkNegativeOrPositive())
     println()
 
+    // extension function are resolved statically
     val obj1 = B() // type is B so it can access everything of B class and A class
     val obj2: A = B() // type if A even though the object is of B class, but it can only access everything of A class, but not of B class
 
     obj1.printIt()
     obj2.printIt()
-
     println()
 
     //null?.printIt()
 
+    // extension function for nullable type
     val name1 = "Sarvesh"
     val name2 = null
-
     name1.printName()
     name2.printName()
     println()
 
+    // extension function for companion object
     println("Percentage : ${Marks.subsMarks(
         77.6,
         85.8,
@@ -124,6 +127,7 @@ fun main() {
         88.5
     )}")
 
+    // extension properties for companion object
     println("Percentage is : ${Marks.percentage}")
     println()
 
