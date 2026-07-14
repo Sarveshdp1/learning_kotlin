@@ -68,7 +68,7 @@ val obtainPercentage = Marks.subsMarks(
 // as we know abstract cannot happen on top-level so the extension properties can only ab abstract inside abstract class
 var Marks.Companion.percentage: Double
     get() = obtainPercentage
-    set(value) = TODO("Will implement Later")
+    set(value) = TODO("Will implement Later! Your input is $value")
 
 /*
     TODO() is a kotlin function whose declaration is roughly - fun TODO(): Nothing
@@ -84,7 +84,7 @@ val Marks.Companion.x: Double
 
 var Marks.Companion.y: Double
     get() = 1.0
-    set(value) = println("No implementation here\n Your input is $value")
+    set(value) = println("No implementation here!\n Your input is $value")
 
 fun main() {
 
