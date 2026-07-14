@@ -111,28 +111,28 @@ private class InformationOfStudents(override val name:String, override val age:I
 }
 
 // enum class
-enum class CarModelOfSuzuki {
-    AltoK10,
-    Baleno,
-    Cultus,
-    SPresso,
-    WagonR,
-    Dzire,
-    Swift,
-    Across,
-    Brezza,
-    EVitara,
-    Fronx,
-    GrandVitara,
-    Jimny,
-    Ertiga,
-    Solio,
-    Spacia;
+enum class CarModelOfSuzuki(val price: Double) {
+    AltoK10(400000.00),
+    Baleno(900000.00),
+    Cultus(800000.00),
+    SPresso(900000.00),
+    WagonR(600000.00),
+    Dzire(800000.00),
+    Swift(800000.00),
+    Across(700000.00),
+    Brezza(100000.00),
+    EVitara(1200000.00),
+    Fronx(110000.00),
+    GrandVitara(1200000.00),
+    Jimny(900000.00),
+    Ertiga(1100000.00),
+    Solio(800000.00),
+    Spacia(750000.00);
 
     companion object {
         fun printModels() {
             for (models in CarModelOfSuzuki.entries) {
-                println("${models.ordinal} = ${models.name}")
+                println("${models.ordinal} = ${models.name} | Price: ${models.price}")
             }
         }
     }
@@ -204,4 +204,5 @@ fun main() {
     // enum class (accessing function directly using companion object)
     println("List of Suzuki Car Models:")
     CarModelOfSuzuki.printModels()
+    println("Value of Baleno is ${CarModelOfSuzuki.valueOf("Baleno")}")
 }
