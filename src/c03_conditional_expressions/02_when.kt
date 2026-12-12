@@ -71,7 +71,7 @@ fun main(args: Array<String>) {
     }
 
     // check type of variable data using is and !is operator
-    val check = "hello world"
+    val check: Any = "hello world"
     when (check) {
         is Int, is Long, is Short, is Byte -> println("$check is an Integer")
         is Float, is Double -> println("$check is an Floating-point")

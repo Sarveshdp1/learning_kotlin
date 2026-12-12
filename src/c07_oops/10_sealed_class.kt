@@ -69,7 +69,7 @@ private sealed class FetchingStudentsData {
 
 fun main() {
     // status
-    val obj = Data.Reading()
+    val obj: Data = Data.Reading()
 
     // condition
     when (obj) {
@@ -78,7 +78,7 @@ fun main() {
     }
 
     // Accessing Students Data
-    val fetchingStatus = FetchingStudentsData.NumberOfStudents()
+    val fetchingStatus: FetchingStudentsData = FetchingStudentsData.NumberOfStudents()
     val currentFetchingStatus = when (fetchingStatus) {
         is FetchingStudentsData.AccessingListOfStudents -> "Accessing List of Students for Counting..."
         is FetchingStudentsData.NumberOfStudents -> FetchingStudentsData.NumberOfStudents().numOfStuds()

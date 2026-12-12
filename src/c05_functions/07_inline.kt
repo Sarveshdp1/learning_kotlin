@@ -28,7 +28,7 @@ inline fun nonLocal(a:() -> Unit, b:() -> Unit) {
 
 // crossinline keyword
 // inline function allows lambda to return but it exites the higher-order function as-well
-// so crossline keyword is used in parameter declaration to decide whether which parameter lambda function not allowed to use return
+// so crossinline keyword is used in parameter declaration to decide whether which parameter lambda function not allowed to use return
 // but the lambda is still an inline function
 
 // noinline keyword modifier

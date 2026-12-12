@@ -1,4 +1,5 @@
-package c06_collections// hashset is a mutable generic unordered collection which only stores unique element. it does not allow duplicate elements and provides constant-time performance only basic task like add, remove and contains
+package c06_collections
+// hashset is a mutable generic unordered collection which only stores unique element. it does not allow duplicate elements and provides constant-time performance only basic task like add, remove and contains
 // constant-time performance means the execution time does not grow significantly as the collection size increases
 
 fun main() {

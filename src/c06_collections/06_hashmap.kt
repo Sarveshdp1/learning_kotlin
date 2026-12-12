@@ -1,4 +1,5 @@
-package c06_collections// hashmap is unordered mutable collection which stores data in key-value pair and the key needs to be unique but the value can be duplicate and the key only can store one value
+package c06_collections
+// hashmap is unordered mutable collection which stores data in key-value pair and the key needs to be unique but the value can be duplicate and the key only can store one value
 // hash table implemented hashmap does not guarantee of order of key-value neither the order on insertion
 
 // advice for when to use normal collection and hash collection
@@ -22,7 +23,7 @@ fun main() {
     // creates an empty hashmap with initialCapacity and loadFactor the default loadFactor is 0.75f
     // load factor is only defined in float value and its multiplied by the initial capacity like (10*0.5=5)
     // so when the element inside collection reaches 5 the map doubles the initial capacity so it don't affect on performance
-    // the capacity double multiple time like now its 20 now the threshold is 20*0.5=10 not when the element reach 10 it doubles again 20*2=40 and go on
+    // the capacity double multiple time like now its 20 now the threshold is 20*0.5=10 now when the element reach 10 it doubles again 20*2=40 and go on
     // if initialCapacity and loadFactor are not being used both will get ignored
     val hashmap3 = HashMap<String,Int>(10,0.5f)
 

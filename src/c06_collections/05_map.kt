@@ -1,4 +1,6 @@
-package c06_collections// map is unordered collection that stores data in key-value pairs, it uses linkedHashMap which uses linkedList like set to manage the order
+package c06_collections
+// map is unordered collection that stores data in key-value pairs, it uses linkedHashMap which uses linkedList like set to manage the order
+// as the map is backed by the hash table it matches the time complexity as the hashMap
 // each key needs to be unique
 // each key can only store one value
 // if the key is repeated only the last value is retained
@@ -21,7 +23,7 @@ fun main() {
 
     // empty map
     val emptymap = mapOf<Int,String>()
-    println("is mao empty: ${emptymap.isEmpty()}")
+    println("is map empty: ${emptymap.isEmpty()}")
 
     // accessing value using key
     println("value of key 147: ${map[147]}")

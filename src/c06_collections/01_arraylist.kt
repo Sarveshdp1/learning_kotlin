@@ -1,4 +1,5 @@
-package c06_collections// arraylist is used to create a dynamic array which allows to modify the size of array add/remove modify the elements etc
+package c06_collections
+// arraylist is used to create a dynamic array which allows to modify the size of array add/remove modify the elements etc
 
 fun main() {
     // creates empty array of String

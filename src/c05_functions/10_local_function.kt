@@ -5,7 +5,7 @@ import java.util.Scanner
 // local functions are function inside functions
 // its same like normal function
 // has access to outer function variables and functions (closure)
-// Kotlin does not support inline functions (as of 2026)
+// Kotlin does not support local inline functions (as of 2026)
 
 fun main() {
 

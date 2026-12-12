@@ -6,9 +6,9 @@ package c05_functions
 - tailrec keyword is mandatory to tell the compiler to optimize it into a loop
  */
 
-tailrec fun factorial(num: Int, x: Int): Int {
+tailrec fun factorialTail(num: Int, x: Int = 1): Int {
     return if (num == 1) x
-    else factorial(num-1, x*num)
+    else factorialTail(num-1, x*num)
 }
 
 // sum of array elements
@@ -22,16 +22,16 @@ tailrec fun sumOfArray(arr: Array<Int>, index: Int, x: Int = 0): Int {
 }
 
 // fibonacci
-tailrec fun fibonaccitail(num: Int, previous:Int = 0, current:Int = 1) : Int {
+tailrec fun fibonacciTail(num: Int, previous:Int = 0, current:Int = 1) : Int {
     return if (num == 1) current
-    else fibonaccitail(num-1, current, previous+current)
+    else fibonacciTail(num-1, current, previous+current)
 }
 
 fun main() {
-    println(factorial(5))
+    println(factorialTail(5))
 
     val a: Array<Int> = arrayOf(1, 2, 3)
     println(sumOfArray(a, a.size))
 
-    println(fibonaccitail(6))
+    println(fibonacciTail(6))
 }

@@ -1,4 +1,5 @@
-package c06_collections// list is a generic ordered collection of elements which allows us to store multiple data type value in single variable
+package c06_collections
+// list is a generic ordered collection of elements which allows us to store multiple data type value in single variable
 
 // list has 2 types
 // 1. immutable created using listOf() read-only

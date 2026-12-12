@@ -1,6 +1,8 @@
-package c06_collections// set is generic unordered element collection that allows storing multiple datatype of elements but does not allow storing duplicate elements
+package c06_collections
+// set is generic unordered element collection that allows storing multiple datatype of elements but does not allow storing duplicate elements
 // set are unordered means no index based access [] or get()
 // sets are internally maintains insertion order. Kotlin sets internally uses linkedHasSet which uses linked list to remember the insertion order
+// as the set is backed by the hash table it matches the time complexity as the hashSet
 
 // 2 types of set
 // 1. immutable set created using setOf() it's read-only which don't allow element modification
